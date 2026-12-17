@@ -301,9 +301,9 @@ function save(){
  ["#wsl","#ntf","#anl","#nb","#lt","#sn","#rg","#cg","#cli","#mi","#ua","#toast"].forEach(function(q){h.querySelector(q).innerHTML=""});
  h.querySelectorAll(".dcm").forEach(function(m){m.textContent=""});
  h.querySelector("#ov").className="ov";h.querySelector("#cv").className="ov";h.querySelector("#toast").className="";
- var pw=window.owlPW||window.prompt("Server password (api.php wala)");if(!pw)return;
+ var pw=window.owlPW||window.prompt("Server password");if(!pw)return;
  var fd=new FormData();fd.append("password",pw);fd.append("html",new Blob(["<!DOCTYPE html>\n"+h.outerHTML],{type:"text/html"}),"index.html");
- fetch("api.php",{method:"POST",body:fd}).then(function(r){return r.text().then(function(t){if(!r.ok)throw new Error(t);window.owlPW=pw;dirty=false;toast("✅ Publish ho gaya! Ab sabko naya version dikhega.")})}).catch(function(e){window.owlPW="";toast("Publish nahi hua: "+String(e.message).slice(0,80))})}
+ fetch("/api/publish",{method:"POST",body:fd}).then(function(r){return r.text().then(function(t){if(!r.ok)throw new Error(t);window.owlPW=pw;dirty=false;toast("✅ Publish ho gaya! Ab sabko naya version dikhega.")})}).catch(function(e){window.owlPW="";toast("Publish nahi hua: "+String(e.message).slice(0,80))})}
 panel.addEventListener("click",function(e){var d=e.target.dataset;
  if(d.act=="save")save();
  if(d.act=="persist")persist();
