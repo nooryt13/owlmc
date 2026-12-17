@@ -1,6 +1,6 @@
 <?php
 // Apna strong password yahan likho (kam se kam 10 characters)
-const PASSWORD = 'owlmcteam@321#';
+const PASSWORD = 'owlmcteam@321';
 
 function stop($code, $msg) { http_response_code($code); exit($msg); }
 
